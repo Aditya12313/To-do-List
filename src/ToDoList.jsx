@@ -41,6 +41,11 @@ function ToDoList(){
                      placeholder="Enter a task ..."
                      value={newTask}
                      onChange={handleInputChange}
+                     onKeyDown={(e)=>{
+                        if(e.key==="Enter"){
+                            AddTask();
+                        }
+                     }}
                      />
                      <button className="Add-button"
                         onClick={AddTask}>
@@ -52,7 +57,8 @@ function ToDoList(){
                             <li key={index}>
                                 <span className="text">{task}</span>
                                 <button className="delete-button"
-                                onClick={()=>DeleteTask(index)}>Delete</button>
+                                onClick={()=>DeleteTask(index)}>Delete
+                               </button> 
                                 <button className="move-button"
                                 onClick={()=>moveTaskup(index)}>👆</button>
                                 <button className="move-button"
